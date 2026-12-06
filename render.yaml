@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: django-portfolio
+    name: bharatkumar-dev-portfolio
     env: python
     region: ohio
     plan: free
