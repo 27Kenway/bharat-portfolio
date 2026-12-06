@@ -1,0 +1,705 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ profile.name }} | Portfolio{% endblock %}
+
+{% block content %}
+<!-- Navigation -->
+<nav class="fixed top-0 left-0 right-0 z-50 glass dark:bg-dark-950/80 backdrop-blur-xl border-b border-white/10 dark:border-white/5" id="navbar">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between h-16">
+            <!-- Logo -->
+            <a href="#" class="flex items-center gap-2 text-xl font-bold gradient-text" aria-label="Home">
+                <i data-lucide="code" class="w-6 h-6"></i>
+                <span class="hidden sm:block">{{ profile.name|default:'Bharat Kumar' }}</span>
+            </a>
+
+            <!-- Desktop Navigation -->
+            <div class="hidden md:flex items-center gap-8">
+                <a href="#about" class="text-sm font-medium text-gray-600 dark:text-gray-300 hover:text-primary-500 dark:hover:text-primary-400 transition-colors">About</a>
+                <a href="#skills" class="text-sm font-medium text-gray-600 dark:text-gray-300 hover:text-primary-500 dark:hover:text-primary-400 transition-colors">Skills</a>
+                <a href="#projects" class="text-sm font-medium text-gray-600 dark:text-gray-300 hover:text-primary-500 dark:hover:text-primary-400 transition-colors">Projects</a>
+                <a href="#experience" class="text-sm font-medium text-gray-600 dark:text-gray-300 hover:text-primary-500 dark:hover:text-primary-400 transition-colors">Experience</a>
+                <a href="#contact" class="text-sm font-medium text-gray-600 dark:text-gray-300 hover:text-primary-500 dark:hover:text-primary-400 transition-colors">Contact</a>
+            </div>
+
+            <!-- Theme Toggle & Resume Button -->
+            <div class="flex items-center gap-4">
+                {% if profile.resume %}
+                <a href="{{ profile.resume.url }}" class="hidden sm:inline-flex items-center gap-2 px-4 py-2 btn-secondary rounded-lg text-sm font-medium" download>
+                    <i data-lucide="download" class="w-4 h-4"></i>
+                    Resume
+                </a>
+                {% endif %}
+                <button id="theme-toggle" class="p-2 rounded-lg bg-white/5 dark:bg-dark-800/50 hover:bg-white/10 dark:hover:bg-dark-700/50 transition-colors" aria-label="Toggle theme">
+                    <i data-lucide="moon" class="w-5 h-5"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<!-- Main Content -->
+<main class="pt-16">
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex items-center justify-center overflow-hidden" aria-labelledby="hero-heading">
+        <!-- Background Elements -->
+        <div class="absolute inset-0 hero-parallax">
+            <div class="absolute inset-0 bg-gradient-to-br from-primary-500/10 via-transparent to-purple-500/10"></div>
+            <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-primary-500/20 rounded-full blur-3xl animate-pulse"></div>
+            <div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-purple-500/20 rounded-full blur-3xl animate-pulse" style="animation-delay: 1s;"></div>
+            <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-gradient-to-r from-primary-500/5 to-purple-500/5 rounded-full blur-3xl"></div>
+        </div>
+
+        <!-- Floating geometric shapes -->
+        <div class="absolute top-20 left-10 w-24 h-24 border border-primary-500/20 rounded-xl rotate-12 animate-float-slow"></div>
+        <div class="absolute top-40 right-20 w-16 h-16 border border-purple-500/20 rounded-full animate-float-slow" style="animation-delay: 0.5s;"></div>
+        <div class="absolute bottom-40 left-20 w-12 h-12 bg-primary-500/10 rounded-lg rotate-45 animate-float-slow" style="animation-delay: 1s;"></div>
+        <div class="absolute bottom-20 right-10 w-20 h-20 border border-purple-500/20 rounded-2xl animate-float-slow" style="animation-delay: 1.5s;"></div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+            <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+                <!-- Hero Text -->
+                <div class="scroll-reveal slide-in-left">
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full glass border-primary-500/20 mb-6 animate-fade-in">
+                        <span class="relative flex h-2 w-2">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary-500 opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-2 w-2 bg-primary-500"></span>
+                        </span>
+                        <span class="text-sm font-medium text-primary-400">Open to opportunities</span>
+                    </div>
+
+                    <h1 id="hero-heading" class="text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight mb-6 animate-slide-up" style="animation-delay: 0.1s;">
+                        <span class="block">{{ profile.name|default:'Bharat Kumar' }}</span>
+                        <span class="block gradient-text">AI/ML & Software Engineer</span>
+                    </h1>
+
+                    <p class="text-lg sm:text-xl text-gray-600 dark:text-gray-300 mb-8 max-w-xl animate-slide-up" style="animation-delay: 0.2s;">
+                        {{ profile.headline|default:'RAG, LLM Evaluation, Azure' }}
+                    </p>
+
+                    <div class="prose dark:prose-invert max-w-none mb-10 animate-slide-up" style="animation-delay: 0.3s;">
+                        <p class="text-gray-600 dark:text-gray-300 text-base sm:text-lg leading-relaxed">
+                            {{ profile.value_proposition|default:'I build production-grade RAG systems and LLM evaluation pipelines that deliver measurable impact.' }}
+                        </p>
+                    </div>
+
+                    <!-- CTAs -->
+                    <div class="flex flex-col sm:flex-row gap-4 animate-slide-up" style="animation-delay: 0.4s;">
+                        <a href="#projects" class="btn-primary px-8 py-3 rounded-lg text-white font-semibold text-center focus-ring">
+                            <i data-lucide="folder-open" class="w-5 h-5 inline-block mr-2"></i>
+                            Explore Projects
+                        </a>
+                        {% if profile.resume %}
+                        <a href="{{ profile.resume.url }}" class="btn-secondary px-8 py-3 rounded-lg font-semibold text-center focus-ring" download>
+                            <i data-lucide="download" class="w-5 h-5 inline-block mr-2"></i>
+                            Download Resume
+                        </a>
+                        {% else %}
+                        <a href="#contact" class="btn-secondary px-8 py-3 rounded-lg font-semibold text-center focus-ring">
+                            <i data-lucide="message-square" class="w-5 h-5 inline-block mr-2"></i>
+                            Contact Me
+                        </a>
+                        {% endif %}
+                    </div>
+
+                    <!-- Social Links -->
+                    <div class="flex items-center gap-6 mt-10 animate-slide-up" style="animation-delay: 0.5s;">
+                        <span class="text-sm text-gray-500 dark:text-gray-400 hidden sm:block">Connect:</span>
+                        <a href="https://github.com/27Kenway" target="_blank" rel="noopener noreferrer" class="social-link p-2 rounded-lg glass hover:bg-primary-500/20" aria-label="GitHub">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5 text-gray-400 hover:text-primary-400"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+                        </a>
+                        <a href="{{ profile.linkedin }}" target="_blank" rel="noopener noreferrer" class="social-link p-2 rounded-lg glass hover:bg-primary-500/20" aria-label="LinkedIn">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5 text-gray-400 hover:text-primary-400"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+                        </a>
+                        {% if profile.kaggle %}
+                        <a href="{{ profile.kaggle }}" target="_blank" rel="noopener noreferrer" class="social-link p-2 rounded-lg glass hover:bg-primary-500/20" aria-label="Kaggle">
+                            <i data-lucide="database" class="w-5 h-5 text-gray-400 hover:text-primary-400"></i>
+                        </a>
+                        {% endif %}
+                        {% if profile.huggingface %}
+                        <a href="{{ profile.huggingface }}" target="_blank" rel="noopener noreferrer" class="social-link p-2 rounded-lg glass hover:bg-primary-500/20" aria-label="HuggingFace">
+                            <i data-lucide="cpu" class="w-5 h-5 text-gray-400 hover:text-primary-400"></i>
+                        </a>
+                        {% endif %}
+                        <a href="mailto:bharatkr1999@gmail.com" class="social-link p-2 rounded-lg glass hover:bg-primary-500/20" aria-label="Email">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5 text-gray-400 hover:text-primary-400"><rect width="20" height="16" x="2" y="4" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Hero Visual / Stats -->
+                <div class="relative scroll-reveal slide-in-right" style="animation-delay: 0.3s;">
+                    <div class="relative">
+                        <!-- Stats Cards -->
+                        <div class="grid grid-cols-2 gap-4 mb-8">
+                            <div class="glass p-6 rounded-2xl border-primary-500/10 group">
+                                <div class="text-3xl sm:text-4xl font-bold gradient-text mb-1">+37pp</div>
+                                <div class="text-sm text-gray-500 dark:text-gray-400">Response Quality</div>
+                            </div>
+                            <div class="glass p-6 rounded-2xl border-primary-500/10 group">
+                                <div class="text-3xl sm:text-4xl font-bold gradient-text mb-1">82.6%</div>
+                                <div class="text-sm text-gray-500 dark:text-gray-400">Cost Reduction</div>
+                            </div>
+                            <div class="glass p-6 rounded-2xl border-primary-500/10 group">
+                                <div class="text-3xl sm:text-4xl font-bold gradient-text mb-1">31%</div>
+                                <div class="text-sm text-gray-500 dark:text-gray-400">Latency Improvement</div>
+                            </div>
+                            <div class="glass p-6 rounded-2xl border-primary-500/10 group">
+                                <div class="text-3xl sm:text-4xl font-bold gradient-text mb-1">20+</div>
+                                <div class="text-sm text-gray-500 dark:text-gray-400">Microservices</div>
+                            </div>
+                        </div>
+
+                        <!-- Code Window Visual -->
+                        <div class="glass rounded-2xl border border-white/10 dark:border-white/5 overflow-hidden shadow-2xl">
+                            <div class="flex items-center gap-2 px-4 py-3 bg-white/5 dark:bg-dark-900 border-b border-white/10">
+                                <div class="w-3 h-3 rounded-full bg-red-500"></div>
+                                <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
+                                <div class="w-3 h-3 rounded-full bg-green-500"></div>
+                                <div class="ml-4 text-xs text-gray-500 font-mono">terminal.py</div>
+                            </div>
+                            <pre class="p-6 font-mono text-sm text-gray-300 overflow-x-auto"><code><span class="text-green-400"># </span><span class="text-gray-500">RAG Pipeline with Evaluation</span>
+<span class="text-pink-400">def</span> <span class="text-blue-400">rag_pipeline</span>(query: <span class="text-yellow-400">str</span>) -> <span class="text-yellow-400">Dict</span>:
+    <span class="text-green-400"># </span><span class="text-gray-500">Retrieve relevant documents</span>
+    docs = <span class="text-blue-400">azure_search</span>.hybrid_retrieve(
+        query,
+        top_k=<span class="text-purple-400">10</span>,
+        vector_filter=<span class="text-blue-400">build_filter</span>(<span class="text-yellow-400">selected_docs</span>)
+    )
+
+    <span class="text-green-400"># </span><span class="text-gray-500">Token-budgeted context</span>
+    context = <span class="text-blue-400">build_context</span>(
+        docs,
+        budget=<span class="text-purple-400">255_000</span>
+    )
+
+    <span class="text-green-400"># </span><span class="text-gray-500">Dual-model summarization</span>
+    history = <span class="text-blue-400">lightweight_model</span>.summarize(chat_history)
+    answer = <span class="text-blue-400">reasoning_model</span>.generate(context, history)
+
+    <span class="text-green-400"># </span><span class="text-gray-500">LLM-as-a-Judge evaluation</span>
+    score = <span class="text-blue-400">decisions_api</span>.evaluate(
+        answer,
+        criteria=[<span class="text-yellow-400">"faithfulness"</span>, <span class="text-yellow-400">"relevancy"</span>]
+    )
+
+    <span class="text-pink-400">return</span> {<span class="text-yellow-400">"answer"</span>: answer, <span class="text-yellow-400">"score"</span>: score}</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce">
+            <a href="#about" class="text-gray-500 hover:text-primary-400 transition-colors" aria-label="Scroll down">
+                <i data-lucide="chevron-down" class="w-6 h-6"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 lg:py-32 px-4 sm:px-6 lg:px-8 bg-white/50 dark:bg-dark-900/50" aria-labelledby="about-heading">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16 scroll-reveal">
+                <span class="inline-block px-4 py-1 rounded-full bg-primary-500/10 text-primary-500 text-sm font-medium mb-4">About Me</span>
+                <h2 id="about-heading" class="text-3xl sm:text-4xl font-bold gradient-text">Professional Summary</h2>
+            </div>
+
+            <div class="grid lg:grid-cols-2 gap-12 items-start">
+                <div class="scroll-reveal slide-in-left">
+                    <div class="prose dark:prose-invert max-w-none glass p-8 rounded-2xl">
+                        <p class="text-gray-600 dark:text-gray-300 text-lg leading-relaxed mb-6">
+                            {{ profile.summary }}
+                        </p>
+                        <p class="text-gray-600 dark:text-gray-300 text-lg leading-relaxed mb-6">
+                            My core strengths lie in <strong class="text-white dark:text-gray-100">LLM and RAG engineering</strong> (Azure OpenAI, Azure AI Search, prompt and context engineering),
+                            <strong class="text-white dark:text-gray-100">LLM-as-a-Judge evaluation</strong>, and <strong class="text-white dark:text-gray-100">production-grade Python backends</strong> (FastAPI, SQL Server, Azure AD, application security).
+                        </p>
+                        <p class="text-gray-600 dark:text-gray-300 text-lg leading-relaxed">
+                            I deliver <strong class="text-white dark:text-gray-100">measurable impact</strong>: top-rated AI responses up from 48% to 85% (+37 pp), evaluation cost down 82.6%, search latency down 31% — with every recommendation backed by evaluation data and adopted by technical leadership.
+                        </p>
+                    </div>
+
+                    <!-- Contact Info Cards -->
+                    <div class="grid grid-cols-2 gap-4 mt-8 scroll-reveal slide-in-left" style="animation-delay: 0.2s;">
+                        <a href="mailto:bharatkr1999@gmail.com" class="glass p-4 rounded-xl hover:border-primary-500/30 transition-colors group">
+                            <i data-lucide="mail" class="w-5 h-5 text-primary-400 mb-2 group-hover:scale-110 transition-transform"></i>
+                            <div class="text-sm text-gray-500 dark:text-gray-400">Email</div>
+                            <div class="text-base font-medium text-white dark:text-gray-100 truncate">{{ profile.email }}</div>
+                        </a>
+                        <a href="tel:{{ profile.phone }}" class="glass p-4 rounded-xl hover:border-primary-500/30 transition-colors group">
+                            <i data-lucide="phone" class="w-5 h-5 text-primary-400 mb-2 group-hover:scale-110 transition-transform"></i>
+                            <div class="text-sm text-gray-500 dark:text-gray-400">Phone</div>
+                            <div class="text-base font-medium text-white dark:text-gray-100">{{ profile.phone }}</div>
+                        </a>
+                        <div class="glass p-4 rounded-xl group">
+                            <i data-lucide="map-pin" class="w-5 h-5 text-primary-400 mb-2 group-hover:scale-110 transition-transform"></i>
+                            <div class="text-sm text-gray-500 dark:text-gray-400">Location</div>
+                            <div class="text-base font-medium text-white dark:text-gray-100">{{ profile.location }}</div>
+                        </div>
+                        <a href="{{ profile.linkedin }}" target="_blank" rel="noopener noreferrer" class="glass p-4 rounded-xl hover:border-primary-500/30 transition-colors group">
+                            <i data-lucide="linkedin" class="w-5 h-5 text-primary-400 mb-2 group-hover:scale-110 transition-transform"></i>
+                            <div class="text-sm text-gray-500 dark:text-gray-400">LinkedIn</div>
+                            <div class="text-base font-medium text-white dark:text-gray-100 truncate">bharat-kumar-7780051a1</div>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Key Highlights -->
+                <div class="scroll-reveal slide-in-right">
+                    <h3 class="text-xl font-bold text-white dark:text-gray-100 mb-6">Key Highlights</h3>
+                    <div class="space-y-4">
+                        <div class="glass p-6 rounded-2xl border-l-4 border-primary-500">
+                            <div class="flex items-start gap-4">
+                                <div class="w-10 h-10 rounded-xl bg-primary-500/20 flex items-center justify-center flex-shrink-0">
+                                    <i data-lucide="target" class="w-5 h-5 text-primary-400"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-white dark:text-gray-100">RAG & LLM Engineering</h4>
+                                    <p class="text-gray-500 dark:text-gray-400 text-sm mt-1">Azure OpenAI, Azure AI Search, prompt engineering, token-budget design, multi-step retrieval</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="glass p-6 rounded-2xl border-l-4 border-purple-500">
+                            <div class="flex items-start gap-4">
+                                <div class="w-10 h-10 rounded-xl bg-purple-500/20 flex items-center justify-center flex-shrink-0">
+                                    <i data-lucide="bar-chart-2" class="w-5 h-5 text-purple-400"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-white dark:text-gray-100">LLM Evaluation & Observability</h4>
+                                    <p class="text-gray-500 dark:text-gray-400 text-sm mt-1">LLM-as-a-Judge (Decisions API), golden datasets, faithfulness/relevancy/correctness, Grafana</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="glass p-6 rounded-2xl border-l-4 border-green-500">
+                            <div class="flex items-start gap-4">
+                                <div class="w-10 h-10 rounded-xl bg-green-500/20 flex items-center justify-center flex-shrink-0">
+                                    <i data-lucide="shield" class="w-5 h-5 text-green-400"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-white dark:text-gray-100">Secure Production Backends</h4>
+                                    <p class="text-gray-500 dark:text-gray-400 text-sm mt-1">FastAPI microservices, OAuth 2.0, input validation, log-injection prevention, Mend/Aqua remediation</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="glass p-6 rounded-2xl border-l-4 border-orange-500">
+                            <div class="flex items-start gap-4">
+                                <div class="w-10 h-10 rounded-xl bg-orange-500/20 flex items-center justify-center flex-shrink-0">
+                                    <i data-lucide="cloud" class="w-5 h-5 text-orange-400"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-white dark:text-gray-100">Azure Cloud & DevOps</h4>
+                                    <p class="text-gray-500 dark:text-gray-400 text-sm mt-1">Functions, AKS/KEDA, Service Bus, Key Vault, Managed Identity, CI/CD, multi-region HA</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-20 lg:py-32 px-4 sm:px-6 lg:px-8" aria-labelledby="skills-heading">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16 scroll-reveal">
+                <span class="inline-block px-4 py-1 rounded-full bg-primary-500/10 text-primary-500 text-sm font-medium mb-4">Technical Stack</span>
+                <h2 id="skills-heading" class="text-3xl sm:text-4xl font-bold gradient-text">Skills & Technologies</h2>
+                <p class="text-gray-600 dark:text-gray-400 mt-2 max-w-2xl mx-auto">Categorized expertise across the AI/ML and full-stack engineering spectrum</p>
+            </div>
+
+            <div class="space-y-12">
+                {% for category in skill_categories %}
+                <div class="scroll-reveal">
+                    <h3 class="text-lg font-semibold text-white dark:text-gray-100 mb-6 flex items-center gap-2">
+                        {% if category.icon %}
+                        <i data-lucide="{{ category.icon }}" class="w-5 h-5 text-primary-400"></i>
+                        {% endif %}
+                        {{ category.name }}
+                    </h3>
+                    <div class="flex flex-wrap gap-3">
+                        {% for skill in category.skills.all %}
+                        <span class="skill-pill inline-flex items-center gap-2 px-4 py-2 rounded-full glass border border-white/10 dark:border-white/5 text-sm font-medium text-gray-300 dark:text-gray-200 hover:border-primary-500/50 hover:text-primary-300 transition-all cursor-default">
+                            <i data-lucide="check" class="w-3.5 h-3.5 text-primary-400"></i>
+                            {{ skill.name }}
+                        </span>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-20 lg:py-32 px-4 sm:px-6 lg:px-8 bg-white/50 dark:bg-dark-900/50" aria-labelledby="projects-heading">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16 scroll-reveal">
+                <span class="inline-block px-4 py-1 rounded-full bg-primary-500/10 text-primary-500 text-sm font-medium mb-4">Featured Work</span>
+                <h2 id="projects-heading" class="text-3xl sm:text-4xl font-bold gradient-text">Projects & System Architecture</h2>
+                <p class="text-gray-600 dark:text-gray-400 mt-2 max-w-2xl mx-auto">Production systems delivering measurable impact at scale</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8">
+                {% for project in projects %}
+                <article class="project-card glass rounded-2xl p-6 hover:border-primary-500/30 group">
+                    <div class="flex items-start justify-between gap-4 mb-4">
+                        <div>
+                            <h3 class="text-xl font-bold text-white dark:text-gray-100 group-hover:text-primary-400 transition-colors">{{ project.title }}</h3>
+                            <p class="text-gray-500 dark:text-gray-400 text-sm mt-1">{{ project.short_description }}</p>
+                        </div>
+                        {% if project.is_featured %}
+                        <span class="px-2 py-1 rounded-full bg-primary-500/20 text-primary-400 text-xs font-medium flex-shrink-0">Featured</span>
+                        {% endif %}
+                    </div>
+
+                    <div class="mb-4">
+                        <p class="text-gray-400 dark:text-gray-500 text-sm leading-relaxed line-clamp-4">{{ project.description|truncatewords:40 }}</p>
+                    </div>
+
+                    <!-- Architecture Tags -->
+                    {% if project.architecture_tags %}
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        {% for tag in project.get_architecture_tags_list %}
+                        <span class="px-2.5 py-1 rounded bg-primary-500/10 text-primary-400 text-xs font-mono">{{ tag }}</span>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+
+                    <!-- Tech Stack -->
+                    <div class="flex flex-wrap gap-2 mb-6">
+                        {% for tech in project.get_tech_list|slice:":8" %}
+                        <span class="px-2.5 py-1 rounded bg-white/5 dark:bg-dark-800 text-gray-400 text-xs font-mono border border-white/10">{{ tech }}</span>
+                        {% endfor %}
+                        {% if project.get_tech_list|length > 8 %}
+                        <span class="px-2.5 py-1 rounded bg-white/5 dark:bg-dark-800 text-gray-500 text-xs font-mono border border-white/10">+{{ project.get_tech_list|length|add:"-8" }} more</span>
+                        {% endif %}
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="flex items-center gap-3 pt-4 border-t border-white/10">
+                        <a href="{% url 'project_detail' project.slug %}" class="flex-1 btn-primary py-2 px-4 rounded-lg text-sm font-medium text-center">
+                            <i data-lucide="info" class="w-4 h-4 inline-block mr-2"></i>
+                            Details
+                        </a>
+                        {% if project.github_url %}
+                        <a href="{{ project.github_url }}" target="_blank" rel="noopener noreferrer" class="flex-1 btn-secondary py-2 px-4 rounded-lg text-sm font-medium text-center group">
+                            <i data-lucide="github" class="w-4 h-4 inline-block mr-2 group-hover:text-primary-400 transition-colors"></i>
+                            Code
+                        </a>
+                        {% endif %}
+                        {% if project.live_demo_url %}
+                        <a href="{{ project.live_demo_url }}" target="_blank" rel="noopener noreferrer" class="flex-1 btn-primary py-2 px-4 rounded-lg text-sm font-medium text-center">
+                            <i data-lucide="external-link" class="w-4 h-4 inline-block mr-2"></i>
+                            Live Demo
+                        </a>
+                        {% else %}
+                        <a href="#contact" class="flex-1 btn-secondary py-2 px-4 rounded-lg text-sm font-medium text-center">
+                            <i data-lucide="message-square" class="w-4 h-4 inline-block mr-2"></i>
+                            Discuss
+                        </a>
+                        {% endif %}
+                    </div>
+                </article>
+                {% endfor %}
+            </div>
+
+            {% if projects|length > 2 %}
+            <div class="text-center mt-12 scroll-reveal">
+                <a href="#contact" class="btn-primary px-8 py-3 rounded-lg font-semibold inline-flex items-center gap-2">
+                    <i data-lucide="message-square" class="w-5 h-5"></i>
+                    Let's Discuss Your Project
+                </a>
+            </div>
+            {% endif %}
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience" class="py-20 lg:py-32 px-4 sm:px-6 lg:px-8" aria-labelledby="experience-heading">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16 scroll-reveal">
+                <span class="inline-block px-4 py-1 rounded-full bg-primary-500/10 text-primary-500 text-sm font-medium mb-4">Journey</span>
+                <h2 id="experience-heading" class="text-3xl sm:text-4xl font-bold gradient-text">Experience & Education</h2>
+                <p class="text-gray-600 dark:text-gray-400 mt-2 max-w-2xl mx-auto">Building production-grade AI systems with measurable impact across global enterprises</p>
+            </div>
+
+            <!-- Professional Experience -->
+            <h3 class="text-lg font-semibold text-primary-400 mb-8 scroll-reveal">Professional Experience</h3>
+
+            <div class="space-y-6">
+                {% for experience in experiences %}
+                <article class="project-card glass rounded-2xl p-6 hover:border-primary-500/30 group scroll-reveal">
+                    <div class="flex items-start justify-between gap-4 mb-4">
+                        <div>
+                            <h4 class="text-xl font-bold text-white dark:text-gray-100 group-hover:text-primary-400 transition-colors">{{ experience.role }}</h4>
+                            <p class="text-primary-400 font-medium mt-1">{{ experience.company }}</p>
+                        </div>
+                        <div class="flex flex-col items-end gap-1 text-sm text-gray-500 dark:text-gray-400 flex-shrink-0">
+                            <span class="flex items-center gap-1"><i data-lucide="map-pin" class="w-3.5 h-3.5"></i>{{ experience.location }}</span>
+                            <span class="flex items-center gap-1"><i data-lucide="calendar" class="w-3.5 h-3.5"></i>{{ experience.start_date|date:"M Y" }} - {% if experience.is_current %}Present{% else %}{{ experience.end_date|date:"M Y" }}{% endif %}</span>
+                        </div>
+                    </div>
+
+                    {% if experience.description %}
+                    <p class="text-gray-400 dark:text-gray-500 text-sm mb-4 leading-relaxed">{{ experience.description }}</p>
+                    {% endif %}
+
+                    {% if experience.bullets.all %}
+                    <ul class="space-y-3">
+                        {% for bullet in experience.bullets.all %}
+                        <li class="flex items-start gap-3 text-gray-300 dark:text-gray-400 text-sm leading-relaxed">
+                            <i data-lucide="chevron-right" class="w-4 h-4 text-primary-400 flex-shrink-0 mt-0.5"></i>
+                            <span>{{ bullet.text }}</span>
+                        </li>
+                        {% endfor %}
+                    </ul>
+                    {% endif %}
+                </article>
+                {% endfor %}
+            </div>
+
+            <!-- Education -->
+            <h3 class="text-lg font-semibold text-purple-400 mb-8 scroll-reveal mt-16">Education</h3>
+
+            <div class="space-y-6">
+                {% for edu in education %}
+                <article class="project-card glass rounded-2xl p-6 hover:border-purple-500/30 group scroll-reveal">
+                    <div class="flex items-start justify-between gap-4 mb-3">
+                        <div>
+                            <h4 class="text-xl font-bold text-white dark:text-gray-100 group-hover:text-purple-400 transition-colors">{{ edu.degree }}</h4>
+                            <p class="text-purple-400 font-medium mt-1">{{ edu.institution }}</p>
+                        </div>
+                        <div class="flex flex-col items-end gap-1 text-sm text-gray-500 dark:text-gray-400 flex-shrink-0">
+                            <span class="flex items-center gap-1"><i data-lucide="map-pin" class="w-3.5 h-3.5"></i>{{ edu.location }}</span>
+                            <span class="flex items-center gap-1"><i data-lucide="calendar" class="w-3.5 h-3.5"></i>{{ edu.start_date|date:"Y" }} - {{ edu.end_date|date:"Y" }}</span>
+                        </div>
+                    </div>
+                    <p class="text-gray-400 dark:text-gray-500 text-sm mb-2">{{ edu.field_of_study }}</p>
+                    {% if edu.cgpa %}
+                    <p class="text-primary-400 text-sm font-medium"><i data-lucide="award" class="w-4 h-4 inline-block mr-1"></i>CGPA: {{ edu.cgpa }}</p>
+                    {% endif %}
+                </article>
+                {% endfor %}
+            </div>
+
+            <!-- Certifications -->
+            <h3 class="text-lg font-semibold text-green-400 mb-8 scroll-reveal mt-16">Certifications</h3>
+
+            <div class="space-y-4">
+                {% for cert in certifications %}
+                <article class="project-card glass rounded-2xl p-5 hover:border-green-500/30 group scroll-reveal">
+                    <div class="flex items-start gap-4">
+                        <div class="w-10 h-10 rounded-xl bg-green-500/20 flex items-center justify-center flex-shrink-0 group-hover:scale-105 transition-transform">
+                            <i data-lucide="badge-check" class="w-5 h-5 text-green-400"></i>
+                        </div>
+                        <div class="flex-1">
+                            <h4 class="font-semibold text-white dark:text-gray-100">{{ cert.name }}</h4>
+                            <p class="text-green-400 text-sm">{{ cert.issuer }}</p>
+                            <p class="text-gray-500 dark:text-gray-400 text-sm mt-1"><i data-lucide="calendar" class="w-3.5 h-3.5 inline-block mr-1"></i>Issued: {{ cert.issue_date|date:"M Y" }}{% if cert.expiry_date %} • Expires: {{ cert.expiry_date|date:"M Y" }}{% endif %}</p>
+                        </div>
+                    </div>
+                </article>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 lg:py-32 px-4 sm:px-6 lg:px-8 bg-white/50 dark:bg-dark-900/50" aria-labelledby="contact-heading">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16 scroll-reveal">
+                <span class="inline-block px-4 py-1 rounded-full bg-primary-500/10 text-primary-500 text-sm font-medium mb-4">Get In Touch</span>
+                <h2 id="contact-heading" class="text-3xl sm:text-4xl font-bold gradient-text">Let's Work Together</h2>
+                <p class="text-gray-600 dark:text-gray-400 mt-2 max-w-2xl mx-auto">Have a project in mind or want to collaborate? I'd love to hear from you.</p>
+            </div>
+
+            <div class="grid lg:grid-cols-2 gap-12 max-w-6xl mx-auto">
+                <!-- Contact Info -->
+                <div class="scroll-reveal slide-in-left">
+                    <div class="glass p-8 rounded-xl border border-slate-800/30 bg-dark-950/50">
+                        <h3 class="text-xl font-bold text-white dark:text-gray-100 mb-6">Let's Connect</h3>
+
+                        <div class="space-y-6">
+                            <a href="mailto:bharatkr1999@gmail.com" class="flex items-center gap-4 p-4 rounded-xl glass hover:border-primary-500/30 transition-colors group">
+                                <div class="w-12 h-12 rounded-xl bg-primary-500/20 flex items-center justify-center group-hover:scale-105 transition-transform">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6 text-primary-400"><rect width="20" height="16" x="2" y="4" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>
+                                </div>
+                                <div>
+                                    <p class="text-sm text-gray-500 dark:text-gray-400">Email</p>
+                                    <p class="text-white dark:text-gray-100 font-medium">{{ profile.email }}</p>
+                                </div>
+                            </a>
+
+                            <a href="tel:{{ profile.phone }}" class="flex items-center gap-4 p-4 rounded-xl glass hover:border-primary-500/30 transition-colors group">
+                                <div class="w-12 h-12 rounded-xl bg-primary-500/20 flex items-center justify-center group-hover:scale-105 transition-transform">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6 text-primary-400"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                                </div>
+                                <div>
+                                    <p class="text-sm text-gray-500 dark:text-gray-400">Phone</p>
+                                    <p class="text-white dark:text-gray-100 font-medium">{{ profile.phone }}</p>
+                                </div>
+                            </a>
+
+                            <div class="flex items-center gap-4 p-4 rounded-xl glass group">
+                                <div class="w-12 h-12 rounded-xl bg-primary-500/20 flex items-center justify-center">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6 text-primary-400"><path d="M21 16V8a2 2 0 0 0-1-1.72l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.72l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="17 21 17 11 22 11"></polyline></svg>
+                                </div>
+                                <div>
+                                    <p class="text-sm text-gray-500 dark:text-gray-400">Location</p>
+                                    <p class="text-white dark:text-gray-100 font-medium">{{ profile.location }}</p>
+                                </div>
+                            </div>
+
+                            <a href="{{ profile.linkedin }}" target="_blank" rel="noopener noreferrer" class="flex items-center gap-4 p-4 rounded-xl glass hover:border-primary-500/30 transition-colors group">
+                                <div class="w-12 h-12 rounded-xl bg-primary-500/20 flex items-center justify-center group-hover:scale-105 transition-transform">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6 text-primary-400"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+                                </div>
+                                <div>
+                                    <p class="text-sm text-gray-500 dark:text-gray-400">LinkedIn</p>
+                                    <p class="text-white dark:text-gray-100 font-medium">bharat-kumar-7780051a1</p>
+                                </div>
+                            </a>
+
+                            <a href="https://github.com/27Kenway" target="_blank" rel="noopener noreferrer" class="flex items-center gap-4 p-4 rounded-xl glass hover:border-primary-500/30 transition-colors group">
+                                <div class="w-12 h-12 rounded-xl bg-primary-500/20 flex items-center justify-center group-hover:scale-105 transition-transform">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6 text-primary-400"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+                                </div>
+                                <div>
+                                    <p class="text-sm text-gray-500 dark:text-gray-400">GitHub</p>
+                                    <p class="text-white dark:text-gray-100 font-medium">27Kenway</p>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Form -->
+                <div class="scroll-reveal slide-in-right">
+                    <div class="glass p-8 rounded-xl border border-slate-800/30 bg-dark-950/50">
+                        <h3 class="text-xl font-bold text-white dark:text-gray-100 mb-6">Send a Message</h3>
+
+                        {% if messages %}
+                        <div class="mb-6 space-y-3">
+                            {% for message in messages %}
+                            <div class="alert-auto-hide p-4 rounded-xl {% if message.tags == 'success' %}bg-green-500/20 border border-green-500/30 text-green-300{% else %}bg-red-500/20 border border-red-500/30 text-red-300{% endif %} flex items-center gap-3 animate-slide-up">
+                                <i data-lucide="{% if message.tags == 'success' %}check-circle{% else %}alert-circle{% endif %}" class="w-5 h-5 flex-shrink-0"></i>
+                                <span>{{ message }}</span>
+                            </div>
+                            {% endfor %}
+                        </div>
+                        {% endif %}
+
+                        <form id="contact-form" method="POST" action="{% url 'contact' %}" class="space-y-5" novalidate>
+                            {% csrf_token %}
+
+                            <div>
+                                <label for="name" class="block text-sm font-medium text-gray-300 dark:text-gray-200 mb-2">Name</label>
+                                <input type="text" id="name" name="name" required
+                                    value="{{ form_data.name|default:'' }}"
+                                    class="form-input w-full px-4 py-3 rounded-lg text-white dark:text-gray-100 placeholder-gray-500 focus-ring"
+                                    placeholder="Your name"
+                                    aria-describedby="name-error">
+                                {% if form_errors.name %}
+                                <p id="name-error" class="mt-1 text-sm text-red-400">{{ form_errors.name }}</p>
+                                {% endif %}
+                            </div>
+
+                            <div>
+                                <label for="email" class="block text-sm font-medium text-gray-300 dark:text-gray-200 mb-2">Email</label>
+                                <input type="email" id="email" name="email" required
+                                    value="{{ form_data.email|default:'' }}"
+                                    class="form-input w-full px-4 py-3 rounded-lg text-white dark:text-gray-100 placeholder-gray-500 focus-ring"
+                                    placeholder="your@email.com"
+                                    aria-describedby="email-error">
+                                {% if form_errors.email %}
+                                <p id="email-error" class="mt-1 text-sm text-red-400">{{ form_errors.email }}</p>
+                                {% endif %}
+                            </div>
+
+                            <div>
+                                <label for="subject" class="block text-sm font-medium text-gray-300 dark:text-gray-200 mb-2">Subject</label>
+                                <input type="text" id="subject" name="subject" required
+                                    value="{{ form_data.subject|default:'' }}"
+                                    class="form-input w-full px-4 py-3 rounded-lg text-white dark:text-gray-100 placeholder-gray-500 focus-ring"
+                                    placeholder="Project inquiry, collaboration, etc."
+                                    aria-describedby="subject-error">
+                                {% if form_errors.subject %}
+                                <p id="subject-error" class="mt-1 text-sm text-red-400">{{ form_errors.subject }}</p>
+                                {% endif %}
+                            </div>
+
+                            <div>
+                                <label for="message" class="block text-sm font-medium text-gray-300 dark:text-gray-200 mb-2">Message</label>
+                                <textarea id="message" name="message" rows="5" required
+                                    class="form-input w-full px-4 py-3 rounded-lg text-white dark:text-gray-100 placeholder-gray-500 focus-ring resize-none"
+                                    placeholder="Tell me about your project, idea, or just say hello..."
+                                    aria-describedby="message-error"></textarea>
+                                {% if form_errors.message %}
+                                <p id="message-error" class="mt-1 text-sm text-red-400">{{ form_errors.message }}</p>
+                                {% endif %}
+                            </div>
+
+                            <button type="submit" class="btn-primary w-full py-3 px-6 rounded-lg font-semibold text-lg focus-ring">
+                                <i data-lucide="send" class="w-5 h-5 inline-block mr-2"></i>
+                                Send Message
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<!-- Footer -->
+<footer class="border-t border-white/10 dark:border-white/5 py-12 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto">
+        <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+            <div class="flex items-center gap-2 text-gray-500 dark:text-gray-400">
+                <i data-lucide="code" class="w-5 h-5 text-primary-400"></i>
+                <span class="font-semibold gradient-text">{{ profile.name|default:'Bharat Kumar' }}</span>
+            </div>
+
+            <p class="text-sm text-gray-500 dark:text-gray-400">
+                Built with Django & Tailwind CSS • Designed for developers
+            </p>
+
+            <div class="flex items-center gap-6">
+                <a href="https://github.com/27Kenway" target="_blank" rel="noopener noreferrer" class="text-gray-500 hover:text-primary-400 transition-colors" aria-label="GitHub">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+                </a>
+                <a href="{{ profile.linkedin }}" target="_blank" rel="noopener noreferrer" class="text-gray-500 hover:text-primary-400 transition-colors" aria-label="LinkedIn">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+                </a>
+                <a href="mailto:bharatkr1999@gmail.com" class="text-gray-500 hover:text-primary-400 transition-colors" aria-label="Email">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5"><rect width="20" height="16" x="2" y="4" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>
+                </a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<!-- Additional Animations -->
+<style>
+    @keyframes float-slow {
+        0%, 100% { transform: translateY(0px) rotate(0deg); }
+        50% { transform: translateY(-20px) rotate(5deg); }
+    }
+
+    .animate-float-slow {
+        animation: float-slow 6s ease-in-out infinite;
+    }
+
+    @keyframes pulse-glow {
+        0%, 100% { box-shadow: 0 0 20px rgba(14, 165, 233, 0.3); }
+        50% { box-shadow: 0 0 40px rgba(14, 165, 233, 0.6); }
+    }
+
+    .glass:hover {
+        box-shadow: 0 0 30px rgba(14, 165, 233, 0.1);
+    }
+</style>
+{% endblock %}
