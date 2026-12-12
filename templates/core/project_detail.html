@@ -58,6 +58,10 @@
                         Live Demo
                     </a>
                     {% endif %}
+                    <button type="button" data-action="open-metrics" class="metrics-trigger btn-secondary px-6 py-3 rounded-lg font-medium flex items-center gap-2 group">
+                        <i data-lucide="activity" class="w-5 h-5 group-hover:text-primary-400 transition-colors"></i>
+                        View Metrics
+                    </button>
                     <a href="{% url 'home' %}" class="btn-secondary px-6 py-3 rounded-lg font-medium flex items-center gap-2 group">
                         <i data-lucide="arrow-left" class="w-5 h-5 group-hover:text-primary-400 transition-colors"></i>
                         Back to Projects
@@ -66,6 +70,10 @@
             </div>
         </div>
     </section>
+
+    <!-- Include Interactive Widgets -->
+    {% include 'core/partials/metrics_drawer.html' with project=project %}
+    {% include 'core/partials/feature_playground.html' with project=project %}
 
     <!-- Full Project Description -->
     <section class="py-16 px-4 sm:px-6 lg:px-8" aria-labelledby="description-heading">
@@ -252,6 +260,7 @@
 {% endblock %}
 
 {% block extra_js %}
+<script src="{% static 'js/metrics_playground.js' %}"></script>
 <script>
     // Add prose-like styling for project description
     document.addEventListener('DOMContentLoaded', () => {

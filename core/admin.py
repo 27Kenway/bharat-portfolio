@@ -1,7 +1,7 @@
 from django.contrib import admin
 from .models import (
     Profile, SkillCategory, Skill, Experience, ExperienceBullet,
-    Education, Certification, Project, ContactMessage
+    Education, Certification, Project, ContactMessage, ProjectMetric
 )
 
 
@@ -130,3 +130,31 @@ class ProfileAdmin(admin.ModelAdmin):
 
     def has_delete_permission(self, request, obj=None):
         return False
+
+
+@admin.register(ProjectMetric)
+class ProjectMetricAdmin(admin.ModelAdmin):
+    list_display = ['project', 'api_latency_p99', 'test_coverage', 'uptime_percentage', 'throughput_rps', 'error_rate', 'updated_at']
+    list_editable = ['api_latency_p99', 'test_coverage', 'uptime_percentage', 'throughput_rps', 'error_rate']
+    readonly_fields = ['updated_at']
+    fieldsets = (
+        ('Project', {
+            'fields': ('project',)
+        }),
+        ('Latency Metrics (ms)', {
+            'fields': ('api_latency_p50', 'api_latency_p95', 'api_latency_p99')
+        }),
+        ('Quality Metrics', {
+            'fields': ('test_coverage', 'uptime_percentage', 'error_rate')
+        }),
+        ('Throughput', {
+            'fields': ('throughput_rps',)
+        }),
+        ('Metadata', {
+            'fields': ('updated_at',)
+        }),
+    )
+
+    def has_add_permission(self, request):
+        # Only allow adding metrics for projects that don't have them yet
+        return not ProjectMetric.objects.filter(project__isnull=False).count() == Project.objects.count()

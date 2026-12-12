@@ -1,0 +1,348 @@
+{% comment %}
+Interactive Feature Playground Component
+Usage: {% include 'core/partials/feature_playground.html' with project=project %}
+Requires: project object
+{% endcomment %}
+
+{% if project %}
+<div
+    id="feature-playground"
+    class="fixed inset-0 z-50 hidden"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="playground-title"
+    data-project-id="{{ project.id }}"
+>
+    <!-- Backdrop -->
+    <div
+        class="fixed inset-0 bg-black/60 backdrop-blur-sm transition-opacity duration-300"
+        id="playground-backdrop"
+        aria-hidden="true"
+    ></div>
+
+    <!-- Playground Panel -->
+    <div class="fixed right-0 top-0 h-full w-full max-w-2xl bg-dark-950 dark:bg-dark-950 border-l border-white/10 dark:border-white/5 shadow-2xl transform transition-transform duration-300 ease-out translate-x-full"
+         id="playground-panel"
+         role="document">
+
+        <!-- Header -->
+        <div class="flex items-center justify-between p-4 border-b border-white/10 dark:border-white/5 sticky top-0 bg-dark-950/95 dark:bg-dark-950/95 backdrop-blur-sm z-10 rounded-t-2xl">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-purple-500/20 flex items-center justify-center">
+                    <i data-lucide="terminal" class="w-5 h-5 text-purple-400"></i>
+                </div>
+                <div>
+                    <h2 id="playground-title" class="text-lg font-bold text-white dark:text-gray-100">{{ project.title }}</h2>
+                    <p class="text-xs text-gray-500 dark:text-gray-400">Feature Playground</p>
+                </div>
+            </div>
+            <button
+                type="button"
+                id="playground-close"
+                class="p-2 rounded-lg bg-white/5 dark:bg-dark-800/50 hover:bg-white/10 dark:hover:bg-dark-700/50 transition-colors text-gray-400 hover:text-white"
+                aria-label="Close playground"
+            >
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+        </div>
+
+        <!-- Content -->
+        <div class="h-[calc(100%-64px)] overflow-y-auto p-4 lg:p-6 space-y-6">
+            <!-- Tab Navigation -->
+            <div class="flex gap-1 bg-white/5 dark:bg-dark-800/50 rounded-xl p-1" role="tablist" aria-label="Playground tabs">
+                <button
+                    type="button"
+                    role="tab"
+                    aria-selected="true"
+                    aria-controls="tab-api-tester"
+                    id="tab-api-tester"
+                    class="tab-btn flex-1 px-4 py-2 rounded-lg text-sm font-medium text-gray-400 hover:text-white transition-colors active:bg-primary-500 active:text-white"
+                    data-tab="api-tester"
+                >
+                    <i data-lucide="code" class="w-4 h-4 inline-block mr-2"></i>
+                    API Tester
+                </button>
+                <button
+                    type="button"
+                    role="tab"
+                    aria-selected="false"
+                    aria-controls="tab-form-simulator"
+                    id="tab-form-simulator"
+                    class="tab-btn flex-1 px-4 py-2 rounded-lg text-sm font-medium text-gray-400 hover:text-white transition-colors"
+                    data-tab="form-simulator"
+                >
+                    <i data-lucide="file-text" class="w-4 h-4 inline-block mr-2"></i>
+                    Form Simulator
+                </button>
+                <button
+                    type="button"
+                    role="tab"
+                    aria-selected="false"
+                    aria-controls="tab-load-test"
+                    id="tab-load-test"
+                    class="tab-btn flex-1 px-4 py-2 rounded-lg text-sm font-medium text-gray-400 hover:text-white transition-colors"
+                    data-tab="load-test"
+                >
+                    <i data-lucide="activity" class="w-4 h-4 inline-block mr-2"></i>
+                    Load Test
+                </button>
+            </div>
+
+            <!-- Tab Panels -->
+            <div class="space-y-4">
+                <!-- API Tester Tab -->
+                <div role="tabpanel" id="tabpanel-api-tester" aria-labelledby="tab-api-tester" class="tab-panel">
+                    <div class="glass p-4 rounded-xl border border-white/10 bg-dark-950/50 space-y-4">
+                        <div class="flex items-center justify-between">
+                            <h3 class="text-sm font-semibold text-white dark:text-gray-100">API Endpoint Tester</h3>
+                            <span class="text-xs text-gray-500 dark:text-gray-400 font-mono" id="api-base-url">/api/projects/{{ project.id }}/</span>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
+                            <div class="sm:col-span-3">
+                                <label for="api-method" class="block text-xs text-gray-500 dark:text-gray-400 mb-1">Method</label>
+                                <select id="api-method" class="w-full px-3 py-2 rounded-lg bg-dark-900 border border-white/10 text-white dark:text-gray-100 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-primary-500/50 focus:border-transparent">
+                                    <option value="GET">GET</option>
+                                    <option value="POST">POST</option>
+                                    <option value="PUT">PUT</option>
+                                    <option value="PATCH">PATCH</option>
+                                    <option value="DELETE">DELETE</option>
+                                </select>
+                            </div>
+                            <div class="sm:col-span-9">
+                                <label for="api-endpoint" class="block text-xs text-gray-500 dark:text-gray-400 mb-1">Endpoint</label>
+                                <input
+                                    type="text"
+                                    id="api-endpoint"
+                                    value="/simulate/"
+                                    class="w-full px-3 py-2 rounded-lg bg-dark-900 border border-white/10 text-white dark:text-gray-100 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-primary-500/50 focus:border-transparent"
+                                    placeholder="/api/health"
+                                >
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="api-payload" class="block text-xs text-gray-500 dark:text-gray-400 mb-1">Request Payload (JSON)</label>
+                            <textarea
+                                id="api-payload"
+                                rows="6"
+                                class="w-full px-3 py-2 rounded-lg bg-dark-900 border border-white/10 text-white dark:text-gray-100 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-primary-500/50 focus:border-transparent"
+                                placeholder='{"action": "api_call", "payload": {"endpoint": "/api/health", "method": "GET"}}'
+                                spellcheck="false"
+                            >{"action": "api_call", "payload": {"endpoint": "/api/health", "method": "GET"}}</textarea>
+                        </div>
+
+                        <div class="flex gap-3">
+                            <button
+                                type="button"
+                                id="api-send-btn"
+                                class="btn-primary px-6 py-2 rounded-lg font-medium flex items-center gap-2 group"
+                            >
+                                <i data-lucide="send" class="w-4 h-4"></i>
+                                Send Request
+                            </button>
+                            <button
+                                type="button"
+                                id="api-clear-btn"
+                                class="btn-secondary px-4 py-2 rounded-lg font-medium"
+                            >
+                                Clear
+                            </button>
+                        </div>
+
+                        <!-- Response Area -->
+                        <div>
+                            <div class="flex items-center justify-between mb-2">
+                                <label class="text-xs text-gray-500 dark:text-gray-400">Response</label>
+                                <div class="flex items-center gap-2">
+                                    <span id="api-latency" class="text-xs font-mono text-gray-500 dark:text-gray-400 hidden">-- ms</span>
+                                    <button
+                                        type="button"
+                                        id="api-copy-btn"
+                                        class="p-1.5 rounded text-gray-500 hover:text-white hover:bg-white/10 transition-colors"
+                                        aria-label="Copy response"
+                                    >
+                                        <i data-lucide="copy" class="w-4 h-4"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <pre id="api-response" class="w-full min-h-[150px] max-h-64 p-3 rounded-lg bg-dark-900 border border-white/10 text-gray-300 dark:text-gray-200 text-xs font-mono overflow-auto whitespace-pre-wrap"><span class="text-gray-500 dark:text-gray-400">No response yet</span></pre>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Form Simulator Tab -->
+                <div role="tabpanel" id="tabpanel-form-simulator" aria-labelledby="tab-form-simulator" class="tab-panel hidden">
+                    <div class="glass p-4 rounded-xl border border-white/10 bg-dark-950/50 space-y-4">
+                        <div class="flex items-center justify-between">
+                            <h3 class="text-sm font-semibold text-white dark:text-gray-100">Form Submission Simulator</h3>
+                        </div>
+
+                        <div>
+                            <label for="form-type" class="block text-xs text-gray-500 dark:text-gray-400 mb-1">Form Type</label>
+                            <select id="form-type" class="w-full px-3 py-2 rounded-lg bg-dark-900 border border-white/10 text-white dark:text-gray-100 text-sm focus:outline-none focus:ring-2 focus:ring-primary-500/50 focus:border-transparent">
+                                <option value="contact">Contact Form</option>
+                                <option value="signup">Newsletter Signup</option>
+                                <option value="feedback">Feedback Form</option>
+                            </select>
+                        </div>
+
+                        <div id="form-fields" class="space-y-3">
+                            <!-- Contact Form Fields -->
+                            <div class="form-template" data-form="contact">
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                    <div>
+                                        <label for="form-name" class="block text-xs text-gray-500 dark:text-gray-400 mb-1">Name *</label>
+                                        <input type="text" id="form-name" class="w-full px-3 py-2 rounded-lg bg-dark-900 border border-white/10 text-white dark:text-gray-100 text-sm focus:outline-none focus:ring-2 focus:ring-primary-500/50 focus:border-transparent" placeholder="John Doe">
+                                    </div>
+                                    <div>
+                                        <label for="form-email" class="block text-xs text-gray-500 dark:text-gray-400 mb-1">Email *</label>
+                                        <input type="email" id="form-email" class="w-full px-3 py-2 rounded-lg bg-dark-900 border border-white/10 text-white dark:text-gray-100 text-sm focus:outline-none focus:ring-2 focus:ring-primary-500/50 focus:border-transparent" placeholder="john@example.com">
+                                    </div>
+                                </div>
+                                <div>
+                                    <label for="form-message" class="block text-xs text-gray-500 dark:text-gray-400 mb-1">Message *</label>
+                                    <textarea id="form-message" rows="4" class="w-full px-3 py-2 rounded-lg bg-dark-900 border border-white/10 text-white dark:text-gray-100 text-sm focus:outline-none focus:ring-2 focus:ring-primary-500/50 focus:border-transparent" placeholder="Your message here..."></textarea>
+                                </div>
+                            </div>
+
+                            <!-- Signup Form Fields -->
+                            <div class="form-template hidden" data-form="signup">
+                                <div>
+                                    <label for="form-signup-email" class="block text-xs text-gray-500 dark:text-gray-400 mb-1">Email *</label>
+                                    <input type="email" id="form-signup-email" class="w-full px-3 py-2 rounded-lg bg-dark-900 border border-white/10 text-white dark:text-gray-100 text-sm focus:outline-none focus:ring-2 focus:ring-primary-500/50 focus:border-transparent" placeholder="john@example.com">
+                                </div>
+                                <div>
+                                    <label for="form-signup-password" class="block text-xs text-gray-500 dark:text-gray-400 mb-1">Password *</label>
+                                    <input type="password" id="form-signup-password" class="w-full px-3 py-2 rounded-lg bg-dark-900 border border-white/10 text-white dark:text-gray-100 text-sm focus:outline-none focus:ring-2 focus:ring-primary-500/50 focus:border-transparent" placeholder="••••••••">
+                                </div>
+                            </div>
+
+                            <!-- Feedback Form Fields -->
+                            <div class="form-template hidden" data-form="feedback">
+                                <div>
+                                    <label class="block text-xs text-gray-500 dark:text-gray-400 mb-1">Rating *</label>
+                                    <div class="flex gap-2" id="rating-stars">
+                                        {% for i in "12345"|make_list %}
+                                        <button type="button" class="rating-star w-10 h-10 rounded-lg bg-dark-900 border border-white/10 text-gray-500 hover:text-yellow-400 hover:border-yellow-400 transition-colors flex items-center justify-center" data-rating="{{ forloop.counter }}" aria-label="{{ forloop.counter }} stars">
+                                            <i data-lucide="star" class="w-5 h-5"></i>
+                                        </button>
+                                        {% endfor %}
+                                    </div>
+                                    <input type="hidden" id="form-rating" value="0">
+                                </div>
+                                <div>
+                                    <label for="form-comment" class="block text-xs text-gray-500 dark:text-gray-400 mb-1">Comment *</label>
+                                    <textarea id="form-comment" rows="4" class="w-full px-3 py-2 rounded-lg bg-dark-900 border border-white/10 text-white dark:text-gray-100 text-sm focus:outline-none focus:ring-2 focus:ring-primary-500/50 focus:border-transparent" placeholder="Your feedback..."></textarea>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flex gap-3">
+                            <button
+                                type="button"
+                                id="form-submit-btn"
+                                class="btn-primary px-6 py-2 rounded-lg font-medium flex items-center gap-2 group"
+                            >
+                                <i data-lucide="send" class="w-4 h-4"></i>
+                                Submit Form
+                            </button>
+                        </div>
+
+                        <!-- Response Area -->
+                        <div>
+                            <div class="flex items-center justify-between mb-2">
+                                <label class="text-xs text-gray-500 dark:text-gray-400">Response</label>
+                                <span id="form-latency" class="text-xs font-mono text-gray-500 dark:text-gray-400 hidden">-- ms</span>
+                            </div>
+                            <pre id="form-response" class="w-full min-h-[100px] max-h-48 p-3 rounded-lg bg-dark-900 border border-white/10 text-gray-300 dark:text-gray-200 text-xs font-mono overflow-auto whitespace-pre-wrap"><span class="text-gray-500 dark:text-gray-400">No response yet</span></pre>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Load Test Tab -->
+                <div role="tabpanel" id="tabpanel-load-test" aria-labelledby="tab-load-test" class="tab-panel hidden">
+                    <div class="glass p-4 rounded-xl border border-white/10 bg-dark-950/50 space-y-4">
+                        <div class="flex items-center justify-between">
+                            <h3 class="text-sm font-semibold text-white dark:text-gray-100">Load Test Simulator</h3>
+                        </div>
+
+                        <p class="text-sm text-gray-400 dark:text-gray-500">Simulate concurrent requests to test API performance under load.</p>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="load-concurrent" class="block text-xs text-gray-500 dark:text-gray-400 mb-1">Concurrent Requests</label>
+                                <input type="number" id="load-concurrent" value="10" min="1" max="100" class="w-full px-3 py-2 rounded-lg bg-dark-900 border border-white/10 text-white dark:text-gray-100 text-sm focus:outline-none focus:ring-2 focus:ring-primary-500/50 focus:border-transparent">
+                            </div>
+                            <div>
+                                <label for="load-duration" class="block text-xs text-gray-500 dark:text-gray-400 mb-1">Duration (ms)</label>
+                                <input type="number" id="load-duration" value="1000" min="100" max="30000" step="100" class="w-full px-3 py-2 rounded-lg bg-dark-900 border border-white/10 text-white dark:text-gray-100 text-sm focus:outline-none focus:ring-2 focus:ring-primary-500/50 focus:border-transparent">
+                            </div>
+                        </div>
+
+                        <div class="flex gap-3">
+                            <button
+                                type="button"
+                                id="load-run-btn"
+                                class="btn-primary px-6 py-2 rounded-lg font-medium flex items-center gap-2 group"
+                            >
+                                <i data-lucide="play" class="w-4 h-4"></i>
+                                Run Load Test
+                            </button>
+                            <button
+                                type="button"
+                                id="load-cancel-btn"
+                                class="btn-secondary px-4 py-2 rounded-lg font-medium hidden"
+                            >
+                                Cancel
+                            </button>
+                        </div>
+
+                        <!-- Progress -->
+                        <div id="load-progress" class="hidden">
+                            <div class="flex items-center justify-between text-sm mb-2">
+                                <span class="text-gray-400 dark:text-gray-500">Running load test...</span>
+                                <span id="load-progress-text" class="font-mono text-white dark:text-gray-100">0%</span>
+                            </div>
+                            <div class="h-2 bg-dark-900 rounded-full overflow-hidden">
+                                <div id="load-progress-bar" class="h-full bg-primary-500 rounded-full transition-all duration-300" style="width: 0%"></div>
+                            </div>
+                        </div>
+
+                        <!-- Results -->
+                        <div id="load-results" class="hidden">
+                            <h4 class="text-sm font-semibold text-white dark:text-gray-100 mb-3">Results</h4>
+                            <div class="grid grid-cols-2 gap-3">
+                                <div class="p-3 rounded-lg bg-white/5 dark:bg-dark-800/50">
+                                    <p class="text-xs text-gray-500 dark:text-gray-400">Total Requests</p>
+                                    <p id="load-total" class="text-lg font-bold text-white dark:text-gray-100">--</p>
+                                </div>
+                                <div class="p-3 rounded-lg bg-white/5 dark:bg-dark-800/50">
+                                    <p class="text-xs text-gray-500 dark:text-gray-400">Avg Latency</p>
+                                    <p id="load-avg-latency" class="text-lg font-bold text-white dark:text-gray-100">-- ms</p>
+                                </div>
+                                <div class="p-3 rounded-lg bg-white/5 dark:bg-dark-800/50">
+                                    <p class="text-xs text-gray-500 dark:text-gray-400">p95 Latency</p>
+                                    <p id="load-p95-latency" class="text-lg font-bold text-white dark:text-gray-100">-- ms</p>
+                                </div>
+                                <div class="p-3 rounded-lg bg-white/5 dark:bg-dark-800/50">
+                                    <p class="text-xs text-gray-500 dark:text-gray-400">p99 Latency</p>
+                                    <p id="load-p99-latency" class="text-lg font-bold text-white dark:text-gray-100">-- ms</p>
+                                </div>
+                                <div class="p-3 rounded-lg bg-white/5 dark:bg-dark-800/50">
+                                    <p class="text-xs text-gray-500 dark:text-gray-400">Error Rate</p>
+                                    <p id="load-error-rate" class="text-lg font-bold text-white dark:text-gray-100">--%</p>
+                                </div>
+                                <div class="p-3 rounded-lg bg-white/5 dark:bg-dark-800/50">
+                                    <p class="text-xs text-gray-500 dark:text-gray-400">Throughput</p>
+                                    <p id="load-throughput" class="text-lg font-bold text-white dark:text-gray-100">-- req/s</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endif %}

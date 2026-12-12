@@ -165,6 +165,68 @@ class Project(models.Model):
         return [t.strip() for t in self.architecture_tags.split(',') if t.strip()]
 
 
+class ProjectMetric(models.Model):
+    """Project performance metrics for interactive dashboard"""
+    project = models.OneToOneField(Project, on_delete=models.CASCADE, related_name='metric')
+    # API Latency metrics (milliseconds)
+    api_latency_p50 = models.FloatField(default=0, help_text="Median API latency in ms")
+    api_latency_p95 = models.FloatField(default=0, help_text="95th percentile API latency in ms")
+    api_latency_p99 = models.FloatField(default=0, help_text="99th percentile API latency in ms")
+    # Test coverage percentage
+    test_coverage = models.FloatField(default=0, help_text="Test coverage percentage (0-100)")
+    # Uptime percentage
+    uptime_percentage = models.FloatField(default=99.9, help_text="Uptime percentage (e.g., 99.9)")
+    # Throughput (requests per second)
+    throughput_rps = models.FloatField(default=0, help_text="Throughput in requests per second")
+    # Error rate percentage
+    error_rate = models.FloatField(default=0, help_text="Error rate percentage (0-100)")
+    # Last updated
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        verbose_name = "Project Metric"
+        verbose_name_plural = "Project Metrics"
+
+    def __str__(self):
+        return f"Metrics for {self.project.title}"
+
+    def get_latency_grade(self):
+        """Return a letter grade based on p99 latency"""
+        if self.api_latency_p99 < 45:
+            return 'A'
+        elif self.api_latency_p99 < 100:
+            return 'B'
+        elif self.api_latency_p99 < 200:
+            return 'C'
+        elif self.api_latency_p99 < 500:
+            return 'D'
+        return 'F'
+
+    def get_coverage_grade(self):
+        """Return a letter grade based on test coverage"""
+        if self.test_coverage >= 95:
+            return 'A'
+        elif self.test_coverage >= 90:
+            return 'B'
+        elif self.test_coverage >= 80:
+            return 'C'
+        elif self.test_coverage >= 70:
+            return 'D'
+        return 'F'
+
+    def get_uptime_grade(self):
+        """Return a letter grade based on uptime"""
+        if self.uptime_percentage >= 99.99:
+            return 'A'
+        elif self.uptime_percentage >= 99.9:
+            return 'B'
+        elif self.uptime_percentage >= 99.5:
+            return 'C'
+        elif self.uptime_percentage >= 99.0:
+            return 'D'
+        return 'F'
+
+
 class ContactMessage(models.Model):
     """Contact form submissions"""
     name = models.CharField(max_length=100)

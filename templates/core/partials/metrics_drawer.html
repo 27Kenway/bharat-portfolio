@@ -1,0 +1,269 @@
+{% comment %}
+Interactive Project Metrics Drawer/Modal Component
+Usage: {% include 'core/partials/metrics_drawer.html' with project=project %}
+Requires: project object with optional metric relation
+{% endcomment %}
+
+{% if project %}
+<div
+    id="metrics-drawer"
+    class="fixed inset-0 z-50 hidden"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="metrics-drawer-title"
+    data-project-id="{{ project.id }}"
+>
+    <!-- Backdrop -->
+    <div
+        class="fixed inset-0 bg-black/60 backdrop-blur-sm transition-opacity duration-300"
+        id="metrics-drawer-backdrop"
+        aria-hidden="true"
+    ></div>
+
+    <!-- Drawer Panel -->
+    <div class="fixed right-0 top-0 h-full w-full max-w-md lg:max-w-lg bg-dark-950 dark:bg-dark-950 border-l border-white/10 dark:border-white/5 shadow-2xl transform transition-transform duration-300 ease-out translate-x-full"
+         id="metrics-drawer-panel"
+         role="document">
+
+        <!-- Header -->
+        <div class="flex items-center justify-between p-4 border-b border-white/10 dark:border-white/5 sticky top-0 bg-dark-950/95 dark:bg-dark-950/95 backdrop-blur-sm z-10 rounded-t-2xl">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-primary-500/20 flex items-center justify-center">
+                    <i data-lucide="activity" class="w-5 h-5 text-primary-400"></i>
+                </div>
+                <div>
+                    <h2 id="metrics-drawer-title" class="text-lg font-bold text-white dark:text-gray-100">{{ project.title }}</h2>
+                    <p class="text-xs text-gray-500 dark:text-gray-400">Performance Metrics</p>
+                </div>
+            </div>
+            <button
+                type="button"
+                id="metrics-drawer-close"
+                class="p-2 rounded-lg bg-white/5 dark:bg-dark-800/50 hover:bg-white/10 dark:hover:bg-dark-700/50 transition-colors text-gray-400 hover:text-white"
+                aria-label="Close metrics drawer"
+            >
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+        </div>
+
+        <!-- Content -->
+        <div class="h-[calc(100%-64px)] overflow-y-auto p-4 lg:p-6 space-y-6">
+            <!-- Loading State -->
+            <div id="metrics-loading" class="flex items-center justify-center py-12">
+                <div class="w-8 h-8 border-3 border-primary-500 border-t-transparent rounded-full animate-spin"></div>
+                <span class="sr-only">Loading metrics...</span>
+            </div>
+
+            <!-- Metrics Grid -->
+            <div id="metrics-content" class="hidden space-y-6">
+                <!-- Key Metrics Cards -->
+                <div class="grid grid-cols-2 gap-3" id="metrics-cards">
+                    <!-- Latency Card -->
+                    <div class="glass p-4 rounded-xl border border-white/10 bg-dark-950/50 metric-card" data-metric="latency">
+                        <div class="flex items-start justify-between gap-2">
+                            <div class="flex items-center gap-2">
+                                <div class="w-8 h-8 rounded-lg bg-blue-500/20 flex items-center justify-center">
+                                    <i data-lucide="zap" class="w-4 h-4 text-blue-400"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-gray-500 dark:text-gray-400 font-medium">API Latency</p>
+                                    <p class="text-xs text-gray-400 dark:text-gray-500">p99</p>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <p id="metric-latency-value" class="text-xl font-bold text-white dark:text-gray-100 gradient-text">--</p>
+                                <p class="text-xs text-gray-500 dark:text-gray-400">ms</p>
+                            </div>
+                        </div>
+                        <div class="mt-3 pt-3 border-t border-white/5">
+                            <div class="flex items-center justify-between text-xs">
+                                <span class="text-gray-500 dark:text-gray-400">Target: < 45ms</span>
+                                <span id="metric-latency-status" class="px-2 py-0.5 rounded-full text-xs font-medium">--</span>
+                            </div>
+                            <div class="mt-2 h-1.5 bg-dark-900 rounded-full overflow-hidden">
+                                <div id="metric-latency-bar" class="h-full bg-primary-500 rounded-full transition-all duration-500" style="width: 0%"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Coverage Card -->
+                    <div class="glass p-4 rounded-xl border border-white/10 bg-dark-950/50 metric-card" data-metric="coverage">
+                        <div class="flex items-start justify-between gap-2">
+                            <div class="flex items-center gap-2">
+                                <div class="w-8 h-8 rounded-lg bg-green-500/20 flex items-center justify-center">
+                                    <i data-lucide="check-circle" class="w-4 h-4 text-green-400"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-gray-500 dark:text-gray-400 font-medium">Test Coverage</p>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <p id="metric-coverage-value" class="text-xl font-bold text-white dark:text-gray-100 gradient-text">--</p>
+                                <p class="text-xs text-gray-500 dark:text-gray-400">%</p>
+                            </div>
+                        </div>
+                        <div class="mt-3 pt-3 border-t border-white/5">
+                            <div class="flex items-center justify-between text-xs">
+                                <span class="text-gray-500 dark:text-gray-400">Target: > 92%</span>
+                                <span id="metric-coverage-status" class="px-2 py-0.5 rounded-full text-xs font-medium">--</span>
+                            </div>
+                            <div class="mt-2 h-1.5 bg-dark-900 rounded-full overflow-hidden">
+                                <div id="metric-coverage-bar" class="h-full bg-green-500 rounded-full transition-all duration-500" style="width: 0%"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Uptime Card -->
+                    <div class="glass p-4 rounded-xl border border-white/10 bg-dark-950/50 metric-card" data-metric="uptime">
+                        <div class="flex items-start justify-between gap-2">
+                            <div class="flex items-center gap-2">
+                                <div class="w-8 h-8 rounded-lg bg-purple-500/20 flex items-center justify-center">
+                                    <i data-lucide="server" class="w-4 h-4 text-purple-400"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-gray-500 dark:text-gray-400 font-medium">Uptime</p>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <p id="metric-uptime-value" class="text-xl font-bold text-white dark:text-gray-100 gradient-text">--</p>
+                                <p class="text-xs text-gray-500 dark:text-gray-400">%</p>
+                            </div>
+                        </div>
+                        <div class="mt-3 pt-3 border-t border-white/5">
+                            <div class="flex items-center justify-between text-xs">
+                                <span class="text-gray-500 dark:text-gray-400">Target: 99.9%</span>
+                                <span id="metric-uptime-status" class="px-2 py-0.5 rounded-full text-xs font-medium">--</span>
+                            </div>
+                            <div class="mt-2 h-1.5 bg-dark-900 rounded-full overflow-hidden">
+                                <div id="metric-uptime-bar" class="h-full bg-purple-500 rounded-full transition-all duration-500" style="width: 0%"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Throughput Card -->
+                    <div class="glass p-4 rounded-xl border border-white/10 bg-dark-950/50 metric-card" data-metric="throughput">
+                        <div class="flex items-start justify-between gap-2">
+                            <div class="flex items-center gap-2">
+                                <div class="w-8 h-8 rounded-lg bg-orange-500/20 flex items-center justify-center">
+                                    <i data-lucide="trending-up" class="w-4 h-4 text-orange-400"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-gray-500 dark:text-gray-400 font-medium">Throughput</p>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <p id="metric-throughput-value" class="text-xl font-bold text-white dark:text-gray-100 gradient-text">--</p>
+                                <p class="text-xs text-gray-500 dark:text-gray-400">req/s</p>
+                            </div>
+                        </div>
+                        <div class="mt-3 pt-3 border-t border-white/5">
+                            <div class="flex items-center justify-between text-xs">
+                                <span class="text-gray-500 dark:text-gray-400">Target: > 1000</span>
+                                <span id="metric-throughput-status" class="px-2 py-0.5 rounded-full text-xs font-medium">--</span>
+                            </div>
+                            <div class="mt-2 h-1.5 bg-dark-900 rounded-full overflow-hidden">
+                                <div id="metric-throughput-bar" class="h-full bg-orange-500 rounded-full transition-all duration-500" style="width: 0%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Detailed Metrics -->
+                <div class="glass p-4 rounded-xl border border-white/10 bg-dark-950/50">
+                    <h3 class="text-sm font-semibold text-white dark:text-gray-100 mb-4 flex items-center gap-2">
+                        <i data-lucide="list" class="w-4 h-4 text-primary-400"></i>
+                        Detailed Metrics
+                    </h3>
+                    <div class="space-y-3" id="metrics-detailed">
+                        <div class="flex items-center justify-between p-3 rounded-lg bg-white/5 dark:bg-dark-800/50">
+                            <div class="flex items-center gap-3">
+                                <div class="w-8 h-8 rounded-lg bg-blue-500/20 flex items-center justify-center">
+                                    <i data-lucide="timer" class="w-4 h-4 text-blue-400"></i>
+                                </div>
+                                <div>
+                                    <p class="text-sm font-medium text-white dark:text-gray-100">Latency (p50)</p>
+                                    <p class="text-xs text-gray-500 dark:text-gray-400">Median response time</p>
+                                </div>
+                            </div>
+                            <span id="metric-latency-p50" class="font-mono font-bold text-white dark:text-gray-100">-- ms</span>
+                        </div>
+                        <div class="flex items-center justify-between p-3 rounded-lg bg-white/5 dark:bg-dark-800/50">
+                            <div class="flex items-center gap-3">
+                                <div class="w-8 h-8 rounded-lg bg-blue-500/20 flex items-center justify-center">
+                                    <i data-lucide="timer" class="w-4 h-4 text-blue-400"></i>
+                                </div>
+                                <div>
+                                    <p class="text-sm font-medium text-white dark:text-gray-100">Latency (p95)</p>
+                                    <p class="text-xs text-gray-500 dark:text-gray-400">95th percentile</p>
+                                </div>
+                            </div>
+                            <span id="metric-latency-p95" class="font-mono font-bold text-white dark:text-gray-100">-- ms</span>
+                        </div>
+                        <div class="flex items-center justify-between p-3 rounded-lg bg-white/5 dark:bg-dark-800/50">
+                            <div class="flex items-center gap-3">
+                                <div class="w-8 h-8 rounded-lg bg-red-500/20 flex items-center justify-center">
+                                    <i data-lucide="alert-circle" class="w-4 h-4 text-red-400"></i>
+                                </div>
+                                <div>
+                                    <p class="text-sm font-medium text-white dark:text-gray-100">Error Rate</p>
+                                    <p class="text-xs text-gray-500 dark:text-gray-400">Percentage of failed requests</p>
+                                </div>
+                            </div>
+                            <span id="metric-error-rate" class="font-mono font-bold text-white dark:text-gray-100">--%</span>
+                        </div>
+                        <div class="flex items-center justify-between p-3 rounded-lg bg-white/5 dark:bg-dark-800/50">
+                            <div class="flex items-center gap-3">
+                                <div class="w-8 h-8 rounded-lg bg-gray-500/20 flex items-center justify-center">
+                                    <i data-lucide="clock" class="w-4 h-4 text-gray-400"></i>
+                                </div>
+                                <div>
+                                    <p class="text-sm font-medium text-white dark:text-gray-100">Last Updated</p>
+                                    <p class="text-xs text-gray-500 dark:text-gray-400">Metrics refresh timestamp</p>
+                                </div>
+                            </div>
+                            <span id="metric-last-updated" class="font-mono text-sm text-gray-400 dark:text-gray-500">--</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="flex gap-3 pt-2">
+                    <button
+                        type="button"
+                        id="metrics-refresh-btn"
+                        class="flex-1 btn-secondary py-3 rounded-lg font-medium flex items-center justify-center gap-2 group"
+                        aria-label="Refresh metrics"
+                    >
+                        <i data-lucide="refresh-cw" class="w-4 h-4 group-hover:animate-spin transition-transform"></i>
+                        Refresh
+                    </button>
+                    <button
+                        type="button"
+                        id="metrics-playground-btn"
+                        class="flex-1 btn-primary py-3 rounded-lg font-medium flex items-center justify-center gap-2"
+                        aria-label="Open feature playground"
+                    >
+                        <i data-lucide="play" class="w-4 h-4"></i>
+                        Playground
+                    </button>
+                </div>
+            </div>
+
+            <!-- Error State -->
+            <div id="metrics-error" class="hidden text-center py-12">
+                <div class="w-16 h-16 rounded-full bg-red-500/20 flex items-center justify-center mx-auto mb-4">
+                    <i data-lucide="alert-triangle" class="w-8 h-8 text-red-400"></i>
+                </div>
+                <p class="text-gray-400 dark:text-gray-500 mb-4" id="metrics-error-message">Failed to load metrics</p>
+                <button
+                    type="button"
+                    id="metrics-retry-btn"
+                    class="btn-primary px-6 py-2 rounded-lg font-medium"
+                >
+                    Try Again
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endif %}
