@@ -42,7 +42,7 @@ class Profile(models.Model):
     github = models.URLField(default="https://github.com/27Kenway")
     kaggle = models.URLField(blank=True, default="")
     huggingface = models.URLField(blank=True, default="")
-    summary = models.TextField(default="Software Engineer (Generative AI & Python Backend) with 2.5+ years owning an enterprise RAG due-diligence platform for a Leading Big 4 Accounting & Consulting firm client across the EU, US and AU regions: LLM upgrades, retrieval optimization, evaluation automation and 20+ Python microservices on Azure.")
+    summary = models.TextField(default="Software Engineer (Generative AI & Python Backend) with 2.8+ years owning an enterprise RAG due-diligence platform for a Leading Big 4 Accounting & Consulting firm client across the EU, US and AU regions: LLM upgrades, retrieval optimization, evaluation automation and 20+ Python microservices on Azure.")
     value_proposition = models.TextField(default="I build production-grade RAG systems and LLM evaluation pipelines that deliver measurable impact — 37pp improvement in response quality, 82.6% cost reduction in evaluation, and 31% latency reduction in search. Every recommendation is backed by rigorous evaluation data and adopted by technical leadership.")
     resume = models.FileField(upload_to='resume/', blank=True, null=True, help_text="Upload your PDF resume for download")
     updated_at = models.DateTimeField(auto_now=True)
