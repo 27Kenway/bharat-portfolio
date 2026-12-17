@@ -4,7 +4,7 @@ Run with: python manage.py seed_data
 """
 from datetime import date
 from django.core.management.base import BaseCommand
-from django.db import transaction
+from django.db import connection, transaction
 from core.models import (
     Profile, SkillCategory, Skill, Experience, ExperienceBullet,
     Education, Certification, Project
@@ -16,6 +16,10 @@ class Command(BaseCommand):
 
     def handle(self, *args, **options):
         self.stdout.write(self.style.SUCCESS('Starting database seeding...'))
+
+        # Clean up orphaned ProjectMetric table (leftover from old schema)
+        with connection.cursor() as cursor:
+            cursor.execute('DELETE FROM core_projectmetric')
 
         with transaction.atomic():
             self.seed_profile()
@@ -42,7 +46,7 @@ class Command(BaseCommand):
                 'kaggle': '',
                 'huggingface': '',
                 'summary': (
-                    'Software Engineer (Generative AI & Python Backend) with 2.5+ years owning an enterprise '
+                    'Software Engineer (Generative AI & Python Backend) with 2.8+ years owning an enterprise '
                     'RAG due-diligence platform for a Leading Big 4 Accounting & Consulting firm client across '
                     'the EU, US and AU regions: LLM upgrades, retrieval optimization, evaluation automation '
                     'and 20+ Python microservices on Azure.'
