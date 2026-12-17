@@ -17,9 +17,13 @@ class Command(BaseCommand):
     def handle(self, *args, **options):
         self.stdout.write(self.style.SUCCESS('Starting database seeding...'))
 
-        # Clean up orphaned ProjectMetric table (leftover from old schema)
+        # Clean up orphaned ProjectMetric table (leftover from old schema) if it exists
         with connection.cursor() as cursor:
-            cursor.execute('DELETE FROM core_projectmetric')
+            try:
+                cursor.execute('DELETE FROM core_projectmetric')
+            except Exception:
+                # Table doesn't exist on fresh deployments - that's fine
+                pass
 
         with transaction.atomic():
             self.seed_profile()
